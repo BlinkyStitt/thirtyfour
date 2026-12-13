@@ -5,3 +5,7 @@ members = ["thirtyfour", "thirtyfour-macros"]
 # Exclude the `selenium-manager` subrepo from `default-members`, so that
 # `cargo check`, etc. don't include it.
 default-members = ["thirtyfour", "thirtyfour-macros"]
+
+[patch.crates-io]
+# The published debpkg 0.6.0 still uses an affected version of zstd.
+debpkg = { git = "https://github.com/schultetwin1/debpkg.git", rev = "a4c98602fd377d1e022926ec7fe9494b134db8d0" }

@@ -1,6 +1,4 @@
 on:
-  push:
-    branches: [main]
   pull_request:
 name: coverage
 concurrency:
@@ -8,6 +6,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
+    name: Coverage
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2

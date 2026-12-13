@@ -1,6 +1,4 @@
 on:
-  push:
-    branches: [main]
   pull_request:
 name: With dependencies at minimal versions
 concurrency:
@@ -8,6 +6,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
+    name: Minimal dependency tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions-rs/toolchain@v1
@@ -31,7 +30,11 @@ jobs:
           command: update
           toolchain: nightly
           args: -Zminimal-versions
+      # sevenz-rust2 0.25.0 declares ppmd-rust 1.0 but uses get_mut from 1.3.
+      - name: Select the minimum PPMd release that provides get_mut
+        run: cargo +nightly update -Zminimal-versions -p ppmd-rust --precise 1.3.0
       - name: cargo test
         uses: actions-rs/cargo@v1
         with:
           command: test
+          args: --locked
