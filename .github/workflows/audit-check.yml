@@ -7,7 +7,7 @@ on:
       - '**/Cargo.lock'
   pull_request:
 concurrency:
-  group: pr-ci-audit-check.yml-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  group: pr-ci-audit-check.yml-${{ github.event_name }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref_type == 'branch' && github.run_attempt == '1' && github.ref) || github.run_id }}
   cancel-in-progress: true
 jobs:
   security_audit:
